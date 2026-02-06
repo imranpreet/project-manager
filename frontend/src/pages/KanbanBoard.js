@@ -34,8 +34,8 @@ const KanbanBoard = () => {
 
   const columns = [
     { id: 'todo', title: 'To Do', color: 'from-slate-500 to-slate-600', bgColor: 'bg-slate-50', borderColor: 'border-slate-200' },
-    { id: 'in-progress', title: 'In Progress', color: 'from-blue-500 to-blue-600', bgColor: 'bg-blue-50', borderColor: 'border-blue-200' },
-    { id: 'review', title: 'Review', color: 'from-purple-500 to-purple-600', bgColor: 'bg-purple-50', borderColor: 'border-purple-200' },
+    { id: 'in-progress', title: 'In Progress', color: 'from-red-500 to-red-600', bgColor: 'bg-red-50', borderColor: 'border-red-200' },
+    { id: 'review', title: 'Review', color: 'from-red-600 to-red-700', bgColor: 'bg-red-50', borderColor: 'border-red-200' },
     { id: 'done', title: 'Done', color: 'from-emerald-500 to-emerald-600', bgColor: 'bg-emerald-50', borderColor: 'border-emerald-200' },
   ];
 
@@ -120,14 +120,14 @@ const KanbanBoard = () => {
   // If no project selected and we have projects, show project selector
   if (!selectedProjectId && projects.length > 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 p-8">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-dark-bg to-gray-950 p-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 fade-in">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-2xl mb-6 transform hover:scale-110 transition-transform duration-300">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-red-600 to-red-800 rounded-2xl shadow-2xl mb-6 transform hover:scale-110 transition-transform duration-300">
               <span className="text-4xl">📋</span>
             </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Kanban Board</h1>
-            <p className="text-gray-600 text-lg">Select a project to view its board</p>
+            <h1 className="text-4xl font-bold text-white mb-3">Kanban Board</h1>
+            <p className="text-gray-300 text-lg">Select a project to view its board</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 slide-up">
@@ -149,7 +149,7 @@ const KanbanBoard = () => {
                   <span className={`px-3 py-1 rounded-lg badge-modern priority-${project.priority}`}>
                     {project.priority}
                   </span>
-                  <span className="font-semibold text-indigo-600">Open Board →</span>
+                  <span className="font-semibold text-red-600">Open Board →</span>
                 </div>
               </div>
             ))}
@@ -162,13 +162,13 @@ const KanbanBoard = () => {
   // If no projects at all
   if (!selectedProjectId && projects.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-8">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-dark-bg to-gray-950 flex items-center justify-center p-8">
         <div className="text-center fade-in">
-          <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-2xl mb-6">
+          <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-red-600 to-red-800 rounded-2xl shadow-2xl mb-6">
             <span className="text-5xl">📋</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">No Projects Yet</h2>
-          <p className="text-gray-600 mb-8 text-lg">Create a project first to use the Kanban board</p>
+          <h2 className="text-3xl font-bold text-white mb-4">No Projects Yet</h2>
+          <p className="text-gray-300 mb-8 text-lg">Create a project first to use the Kanban board</p>
           <button
             onClick={() => navigate('/projects')}
             className="btn-primary inline-flex items-center space-x-2"
@@ -182,7 +182,7 @@ const KanbanBoard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-dark-bg to-gray-950">
       {/* Header */}
       <div className="glass-white border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -201,10 +201,10 @@ const KanbanBoard = () => {
                 <FiArrowLeft size={20} />
               </button>
               <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
                   {currentProject?.name || 'Loading...'}
                 </h1>
-                <p className="text-sm text-gray-600 font-medium">{currentProject?.key} • Kanban Board</p>
+                <p className="text-sm text-gray-300 font-medium">{currentProject?.key} • Kanban Board</p>
               </div>
             </div>
             
@@ -213,7 +213,7 @@ const KanbanBoard = () => {
               <select
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="px-4 py-2 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all bg-white"
+                className="px-4 py-2 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all bg-white"
               >
                 {projects.map(p => (
                   <option key={p._id} value={p._id}>{p.name}</option>
@@ -257,7 +257,7 @@ const KanbanBoard = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 p-4 fade-in">
           <div className="glass-white rounded-3xl max-w-lg w-full p-8 max-h-[90vh] overflow-y-auto scale-in shadow-2xl">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              <h2 className="text-2xl font-bold bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
                 Create New Task
               </h2>
               <button

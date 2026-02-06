@@ -109,7 +109,8 @@ export const ProjectProvider = ({ children }) => {
       toast.success('Project created successfully!');
       return response.data.data;
     } catch (error) {
-      toast.error('Failed to create project');
+      const errorMessage = error.response?.data?.message || 'Failed to create project';
+      toast.error(errorMessage);
       throw error;
     }
   };

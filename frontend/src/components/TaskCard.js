@@ -59,7 +59,7 @@ const TaskCard = ({ task, isDragging }) => {
       style={style}
       {...attributes}
       {...listeners}
-      className={`glass-white rounded-xl p-4 border-2 border-gray-200 hover:border-indigo-300 hover:shadow-xl transition-all duration-300 cursor-move group ${
+      className={`glass-white rounded-xl p-4 border-2 border-gray-200 hover:border-red-300 hover:shadow-xl transition-all duration-300 cursor-move group ${
         isDragging ? 'shadow-2xl scale-105 rotate-2' : ''
       } ${isSortableDragging ? 'opacity-50' : ''}`}
     >
@@ -69,7 +69,7 @@ const TaskCard = ({ task, isDragging }) => {
       <div className="pl-2">
         {/* Header */}
         <div className="flex items-start justify-between mb-3">
-          <h4 className="font-bold text-gray-900 flex-1 pr-2 group-hover:text-indigo-600 transition-colors leading-snug">
+          <h4 className="font-bold text-gray-900 flex-1 pr-2 group-hover:text-red-600 transition-colors leading-snug">
             {task.title}
           </h4>
           <span className={`flex items-center space-x-1 px-2.5 py-1 text-xs font-bold rounded-lg ${priority.bg} ${priority.text} border ${priority.border} whitespace-nowrap`}>
@@ -91,7 +91,7 @@ const TaskCard = ({ task, isDragging }) => {
             {task.tags.slice(0, 3).map((tag, index) => (
               <span
                 key={index}
-                className="px-2 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold border border-indigo-200"
+                className="px-2 py-1 bg-red-50 text-red-700 rounded-lg text-xs font-semibold border border-red-200"
               >
                 #{tag}
               </span>
@@ -108,17 +108,17 @@ const TaskCard = ({ task, isDragging }) => {
         <div className="flex items-center justify-between text-xs text-gray-500 pt-3 border-t border-gray-100">
           <div className="flex items-center space-x-3">
             {task.estimatedTime > 0 && (
-              <div className="flex items-center space-x-1 bg-blue-50 px-2 py-1 rounded-lg">
-                <FiClock className="text-blue-600" size={12} />
-                <span className="font-semibold text-blue-700">{task.estimatedTime}h</span>
+              <div className="flex items-center space-x-1 bg-red-50 px-2 py-1 rounded-lg">
+                <FiClock className="text-red-600" size={12} />
+                <span className="font-semibold text-red-700">{task.estimatedTime}h</span>
               </div>
             )}
             {task.assignee && (
-              <div className="flex items-center space-x-1 bg-purple-50 px-2 py-1 rounded-lg">
-                <div className="w-4 h-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+              <div className="flex items-center space-x-1 bg-red-50 px-2 py-1 rounded-lg">
+                <div className="w-4 h-4 bg-gradient-to-r from-red-500 to-red-700 rounded-full flex items-center justify-center">
                   <FiUser className="text-white" size={10} />
                 </div>
-                <span className="font-semibold text-purple-700 truncate max-w-[80px]">
+                <span className="font-semibold text-red-700 truncate max-w-[80px]">
                   {task.assignee.name}
                 </span>
               </div>

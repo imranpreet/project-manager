@@ -12,40 +12,74 @@ router.post('/', protect, async (req, res) => {
   try {
     const { name, description, key, members, endDate, priority, tags, color } = req.body;
 
-    // Check if project key already exists
-    const existingProject = await Project.findOne({ key: key.toUpperCase() });
-    if (existingProject) {
-      return res.status(400).json({ success: false, message: 'Project key already exists' });
+    // Validate required fields
+    if (!name || !name.trim()) {
+      return res.status(400).json({ success: false, message: 'Project name is required' });
     }
 
+    if (!key || !key.trim()) {
+      return res.status(400).json({ success: false, message: 'Project key is required' });
+    }
+
+    const projectKey = key.toUpperCase().trim();
+
+    // Check if project key already exists for this user
+    const existingProject = await Project.findOne({ 
+      key: projectKey,
+      $or: [
+        { owner: req.user._id },
+        { 'members.user': req.user._id }
+      ]
+    });
+    
+    if (existingProject) {
+      return res.status(400).json({ 
+        success: false, 
+        message: `Project with key "${projectKey}" already exists. Please use a different key.` 
+      });
+    }
+
+    // Create project with validated data
     const project = await Project.create({
-      name,
-      description,
-      key: key.toUpperCase(),
+      name: name.trim(),
+      description: description ? description.trim() : '',
+      key: projectKey,
       owner: req.user._id,
-      members: members || [{ user: req.user._id, role: 'admin' }],
+      members: members || [],
       endDate,
-      priority,
-      tags,
-      color
+      priority: priority || 'medium',
+      tags: tags || [],
+      color: color || '#6366f1'
     });
 
     // Add project to user's projects
     await User.findByIdAndUpdate(req.user._id, {
-      $push: { projects: project._id }
+      $addToSet: { projects: project._id }
     });
 
     const populatedProject = await Project.findById(project._id)
       .populate('owner', 'name email avatar')
       .populate('members.user', 'name email avatar');
 
-    // Emit socket event
+    // Emit socket event safely
     const io = req.app.get('io');
-    io.emit('project-created', populatedProject);
+    if (io) {
+      io.emit('project-created', populatedProject);
+    }
 
     res.status(201).json({ success: true, data: populatedProject });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Project creation error:', error);
+    
+    // Handle duplicate key error
+    if (error.code === 11000) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'A project with this key already exists. Please use a different key.' 
+      });
+    }
+    
+    res.status(500).json({ success: false, message: error.message || 'Failed to create project' });
   }
 });
 
@@ -64,9 +98,14 @@ router.get('/', protect, async (req, res) => {
       .populate('members.user', 'name email avatar')
       .sort('-createdAt');
 
-    res.json({ success: true, data: projects });
+    res.json({ success: true, data: projects || [] });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Get projects error:', error);
+    res.status(500).json({ 
+      success: false, 
+      message: error.message || 'Failed to fetch projects',
+      data: [] 
+    });
   }
 });
 

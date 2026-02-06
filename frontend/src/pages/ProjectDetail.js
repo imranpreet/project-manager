@@ -42,7 +42,7 @@ const ProjectDetail = () => {
       <div className="mb-8">
         <button
           onClick={() => navigate('/projects')}
-          className="flex items-center text-gray-600 hover:text-gray-900 mb-4"
+          className="flex items-center text-gray-300 hover:text-white mb-4"
         >
           <FiArrowLeft className="mr-2" />
           Back to Projects
@@ -62,8 +62,8 @@ const ProjectDetail = () => {
                   {currentProject.status}
                 </span>
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">{currentProject.name}</h1>
-              <p className="text-gray-600">{currentProject.description}</p>
+              <h1 className="text-3xl font-bold text-white mb-2">{currentProject.name}</h1>
+              <p className="text-gray-300">{currentProject.description}</p>
             </div>
             <button
               onClick={() => navigate(`/projects/${id}/board`)}
@@ -75,16 +75,16 @@ const ProjectDetail = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-            <div className="flex items-center text-gray-600">
+            <div className="flex items-center text-gray-300">
               <FiUsers className="mr-2" />
               <span>{currentProject.members?.length || 0} Team Members</span>
             </div>
-            <div className="flex items-center text-gray-600">
+            <div className="flex items-center text-gray-300">
               <FiCalendar className="mr-2" />
               <span>Started {format(new Date(currentProject.createdAt), 'MMM d, yyyy')}</span>
             </div>
             {currentProject.endDate && (
-              <div className="flex items-center text-gray-600">
+              <div className="flex items-center text-gray-300">
                 <FiCalendar className="mr-2" />
                 <span>Due {format(new Date(currentProject.endDate), 'MMM d, yyyy')}</span>
               </div>
@@ -96,7 +96,7 @@ const ProjectDetail = () => {
       {/* Progress */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <div className="bg-white rounded-xl shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Project Progress</h2>
+          <h2 className="text-lg font-semibold text-white mb-4">Project Progress</h2>
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-gray-700">Completion</span>
@@ -111,21 +111,21 @@ const ProjectDetail = () => {
           </div>
           <div className="grid grid-cols-2 gap-4 mt-6">
             <div className="text-center p-3 bg-gray-50 rounded-lg">
-              <div className="text-2xl font-bold text-gray-900">{taskStats.total}</div>
-              <div className="text-xs text-gray-600">Total Tasks</div>
+              <div className="text-2xl font-bold text-white">{taskStats.total}</div>
+              <div className="text-xs text-gray-300">Total Tasks</div>
             </div>
             <div className="text-center p-3 bg-green-50 rounded-lg">
               <div className="text-2xl font-bold text-green-600">{taskStats.done}</div>
-              <div className="text-xs text-gray-600">Completed</div>
+              <div className="text-xs text-gray-300">Completed</div>
             </div>
           </div>
         </div>
 
         <div className="bg-white rounded-xl shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Task Distribution</h2>
+          <h2 className="text-lg font-semibold text-white mb-4">Task Distribution</h2>
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">To Do</span>
+              <span className="text-sm text-gray-300">To Do</span>
               <div className="flex items-center">
                 <div className="w-32 bg-gray-200 rounded-full h-2 mr-3">
                   <div
@@ -133,35 +133,35 @@ const ProjectDetail = () => {
                     style={{ width: `${taskStats.total > 0 ? (taskStats.todo / taskStats.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-gray-900 w-8">{taskStats.todo}</span>
+                <span className="text-sm font-semibold text-white w-8">{taskStats.todo}</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">In Progress</span>
+              <span className="text-sm text-gray-300">In Progress</span>
               <div className="flex items-center">
-                <div className="w-32 bg-blue-200 rounded-full h-2 mr-3">
+                <div className="w-32 bg-red-200 rounded-full h-2 mr-3">
                   <div
-                    className="bg-blue-500 h-2 rounded-full"
+                    className="bg-red-500 h-2 rounded-full"
                     style={{ width: `${taskStats.total > 0 ? (taskStats.inProgress / taskStats.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-gray-900 w-8">{taskStats.inProgress}</span>
+                <span className="text-sm font-semibold text-white w-8">{taskStats.inProgress}</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Review</span>
+              <span className="text-sm text-gray-300">Review</span>
               <div className="flex items-center">
-                <div className="w-32 bg-purple-200 rounded-full h-2 mr-3">
+                <div className="w-32 bg-red-200 rounded-full h-2 mr-3">
                   <div
-                    className="bg-purple-500 h-2 rounded-full"
+                    className="bg-red-600 h-2 rounded-full"
                     style={{ width: `${taskStats.total > 0 ? (taskStats.review / taskStats.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-gray-900 w-8">{taskStats.review}</span>
+                <span className="text-sm font-semibold text-white w-8">{taskStats.review}</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Done</span>
+              <span className="text-sm text-gray-300">Done</span>
               <div className="flex items-center">
                 <div className="w-32 bg-green-200 rounded-full h-2 mr-3">
                   <div
@@ -169,7 +169,7 @@ const ProjectDetail = () => {
                     style={{ width: `${taskStats.total > 0 ? (taskStats.done / taskStats.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-gray-900 w-8">{taskStats.done}</span>
+                <span className="text-sm font-semibold text-white w-8">{taskStats.done}</span>
               </div>
             </div>
           </div>
@@ -178,7 +178,7 @@ const ProjectDetail = () => {
 
       {/* Team Members */}
       <div className="bg-white rounded-xl shadow-md p-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Team Members</h2>
+        <h2 className="text-lg font-semibold text-white mb-4">Team Members</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {currentProject.members?.map((member, index) => (
             <div key={index} className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg">
@@ -186,7 +186,7 @@ const ProjectDetail = () => {
                 {member.user?.name?.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1">
-                <div className="font-medium text-gray-900">{member.user?.name}</div>
+                <div className="font-medium text-white">{member.user?.name}</div>
                 <div className="text-sm text-gray-500">{member.role}</div>
               </div>
             </div>

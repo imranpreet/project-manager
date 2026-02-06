@@ -22,38 +22,89 @@ router.post('/', protect, async (req, res) => {
       subTasks
     } = req.body;
 
-    // Verify project exists and user has access
-    const projectDoc = await Project.findById(project);
-    if (!projectDoc) {
-      return res.status(404).json({ success: false, message: 'Project not found' });
+    // Validate required fields
+    if (!title || !title.trim()) {
+      return res.status(400).json({ success: false, message: 'Task title is required' });
     }
 
-    const task = await Task.create({
-      title,
-      description,
+    if (!project) {
+      return res.status(400).json({ success: false, message: 'Project ID is required. Please select a project.' });
+    }
+
+    // Verify project exists
+    const projectDoc = await Project.findById(project);
+    if (!projectDoc) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'Project not found. Please select a valid project or create a new one.' 
+      });
+    }
+
+    // Check if user has access to this project (owner or member)
+    const isOwner = projectDoc.owner.toString() === req.user._id.toString();
+    const isMember = projectDoc.members && projectDoc.members.some(member => {
+      const memberId = member.user ? member.user.toString() : member.toString();
+      return memberId === req.user._id.toString();
+    });
+    
+    if (!isOwner && !isMember) {
+      return res.status(403).json({ 
+        success: false, 
+        message: 'You do not have permission to create tasks in this project' 
+      });
+    }
+
+    // Prepare task data with defaults
+    const taskData = {
+      title: title.trim(),
+      description: description ? description.trim() : '',
       project,
       status: status || 'todo',
       priority: priority || 'medium',
-      assignee,
       reporter: req.user._id,
       dueDate,
-      estimatedTime,
-      tags,
-      subTasks
-    });
+      estimatedTime: estimatedTime || 0,
+      tags: tags || [],
+      subTasks: subTasks || []
+    };
 
+    // Only add assignee if it's a valid value (not empty string)
+    if (assignee && assignee.trim() !== '') {
+      taskData.assignee = assignee;
+    }
+
+    // Create task
+    const task = await Task.create(taskData);
+
+    // Populate task details
     const populatedTask = await Task.findById(task._id)
       .populate('assignee', 'name email avatar')
       .populate('reporter', 'name email avatar')
       .populate('project', 'name key');
 
-    // Emit socket event
+    // Emit socket event safely
     const io = req.app.get('io');
-    io.to(`project-${project}`).emit('task-created', populatedTask);
+    if (io) {
+      io.to(`project-${project}`).emit('task-created', populatedTask);
+      io.emit('task-updated', populatedTask); // For general updates
+    }
 
     res.status(201).json({ success: true, data: populatedTask });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Task creation error:', error);
+    
+    // Handle specific errors
+    if (error.name === 'CastError') {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Invalid project ID format' 
+      });
+    }
+    
+    res.status(500).json({ 
+      success: false, 
+      message: error.message || 'Failed to create task. Please try again.' 
+    });
   }
 });
 
@@ -76,9 +127,14 @@ router.get('/', protect, async (req, res) => {
       .populate('project', 'name key')
       .sort({ position: 1, createdAt: -1 });
 
-    res.json({ success: true, data: tasks });
+    res.json({ success: true, data: tasks || [] });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Get tasks error:', error);
+    res.status(500).json({ 
+      success: false, 
+      message: error.message || 'Failed to fetch tasks',
+      data: [] 
+    });
   }
 });
 
@@ -113,6 +169,7 @@ router.put('/:id', protect, async (req, res) => {
       return res.status(404).json({ success: false, message: 'Task not found' });
     }
 
+    // Update task with new data
     task = await Task.findByIdAndUpdate(
       req.params.id,
       req.body,
@@ -122,27 +179,42 @@ router.put('/:id', protect, async (req, res) => {
       .populate('reporter', 'name email avatar')
       .populate('project', 'name key');
 
-    // Emit socket event
+    // Emit socket events for real-time updates
     const io = req.app.get('io');
-    io.to(`project-${task.project._id}`).emit('task-updated', task);
+    if (io && task.project) {
+      const projectId = task.project._id || task.project;
+      io.to(`project-${projectId}`).emit('task-updated', task);
+      io.emit('task-updated', task); // General update for all listeners
+    }
 
     res.json({ success: true, data: task });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Task update error:', error);
+    res.status(500).json({ success: false, message: error.message || 'Failed to update task' });
   }
 });
 
 // @route   PATCH /api/tasks/:id/status
-// @desc    Update task status
+// @desc    Update task status (for Kanban drag & drop)
 // @access  Private
 router.patch('/:id/status', protect, async (req, res) => {
   try {
-    const { status } = req.body;
+    const { status, position } = req.body;
+
+    if (!status) {
+      return res.status(400).json({ success: false, message: 'Status is required' });
+    }
+
+    // Prepare update data
+    const updateData = { status };
+    if (position !== undefined) {
+      updateData.position = position;
+    }
 
     const task = await Task.findByIdAndUpdate(
       req.params.id,
-      { status },
-      { new: true }
+      updateData,
+      { new: true, runValidators: true }
     )
       .populate('assignee', 'name email avatar')
       .populate('reporter', 'name email avatar')
@@ -152,13 +224,19 @@ router.patch('/:id/status', protect, async (req, res) => {
       return res.status(404).json({ success: false, message: 'Task not found' });
     }
 
-    // Emit socket event
+    // Emit socket events for real-time Kanban updates
     const io = req.app.get('io');
-    io.to(`project-${task.project._id}`).emit('task-status-changed', task);
+    if (io && task.project) {
+      const projectId = task.project._id || task.project;
+      io.to(`project-${projectId}`).emit('task-updated', task);
+      io.to(`project-${projectId}`).emit('task-status-changed', { taskId: task._id, status, position });
+      io.emit('task-updated', task); // General update
+    }
 
     res.json({ success: true, data: task });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error('Task status update error:', error);
+    res.status(500).json({ success: false, message: error.message || 'Failed to update task status' });
   }
 });
 

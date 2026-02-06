@@ -70,8 +70,8 @@ const Projects = () => {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Projects</h1>
-          <p className="mt-2 text-gray-600">Manage all your projects in one place</p>
+          <h1 className="text-3xl font-bold text-white">Projects</h1>
+          <p className="mt-2 text-gray-300">Manage all your projects in one place</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
@@ -86,8 +86,8 @@ const Projects = () => {
       {projects.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl shadow-md">
           <FiFolder className="mx-auto text-gray-400 mb-4" size={64} />
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">No projects yet</h3>
-          <p className="text-gray-600 mb-6">Get started by creating your first project</p>
+          <h3 className="text-xl font-semibold text-white mb-2">No projects yet</h3>
+          <p className="text-gray-300 mb-6">Get started by creating your first project</p>
           <button
             onClick={() => setShowModal(true)}
             className="inline-flex items-center px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
@@ -112,14 +112,14 @@ const Projects = () => {
                       {project.key}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{project.name}</h3>
-                  <p className="text-sm text-gray-600 line-clamp-2 mb-4">{project.description}</p>
+                  <h3 className="text-xl font-bold text-white mb-2">{project.name}</h3>
+                  <p className="text-sm text-gray-300 line-clamp-2 mb-4">{project.description}</p>
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center space-x-4">
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-gray-300">
                     <FiUsers className="mr-1" size={16} />
                     <span>{project.members?.length || 0}</span>
                   </div>
@@ -157,7 +157,7 @@ const Projects = () => {
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl max-w-md w-full p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Create New Project</h2>
+            <h2 className="text-2xl font-bold text-white mb-6">Create New Project</h2>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>

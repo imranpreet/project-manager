@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import { FiMail, FiLock, FiLogIn, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiMail, FiLock, FiLogIn, FiEye, FiEyeOff, FiArrowLeft } from 'react-icons/fi';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -40,16 +40,25 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500 dark:bg-blue-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 dark:opacity-30 animate-blob transition-opacity duration-300"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500 dark:bg-purple-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 dark:opacity-30 animate-blob animation-delay-2000 transition-opacity duration-300"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-500 dark:bg-indigo-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 dark:opacity-30 animate-blob animation-delay-4000 transition-opacity duration-300"></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-red-500 dark:bg-red-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 dark:opacity-30 animate-blob transition-opacity duration-300"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-red-600 dark:bg-red-800 rounded-full mix-blend-multiply filter blur-xl opacity-20 dark:opacity-30 animate-blob animation-delay-2000 transition-opacity duration-300"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-red-700 dark:bg-red-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 dark:opacity-30 animate-blob animation-delay-4000 transition-opacity duration-300"></div>
       </div>
 
       <div className="w-full max-w-md relative z-10">
+        {/* Back to Home Button */}
+        <Link
+          to="/"
+          className="inline-flex items-center space-x-2 text-gray-700 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 transition-colors duration-300 mb-6 group"
+        >
+          <FiArrowLeft className="text-lg transform group-hover:-translate-x-1 transition-transform duration-300" />
+          <span className="font-medium">Back to Home</span>
+        </Link>
+
         {/* Logo/Brand Section */}
         <div className="text-center mb-8 fade-in">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl mb-4 transform hover:rotate-12 transition-all duration-300">
-            <div className="text-4xl font-black bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            <div className="text-4xl font-black bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
               PM
             </div>
           </div>
@@ -78,7 +87,7 @@ const Login = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 bg-white dark:bg-slate-700 placeholder-gray-400 dark:placeholder-slate-500 text-gray-900 dark:text-white"
+                  className="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200 bg-white dark:bg-slate-700 placeholder-gray-400 dark:placeholder-slate-500 text-gray-900 dark:text-white"
                   placeholder="you@example.com"
                   required
                 />
@@ -99,7 +108,7 @@ const Login = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-12 py-3.5 border-2 border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 bg-white dark:bg-slate-700 placeholder-gray-400 dark:placeholder-slate-500 text-gray-900 dark:text-white"
+                  className="w-full pl-12 pr-12 py-3.5 border-2 border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200 bg-white dark:bg-slate-700 placeholder-gray-400 dark:placeholder-slate-500 text-gray-900 dark:text-white"
                   placeholder="••••••••"
                   required
                 />
@@ -118,7 +127,7 @@ const Login = () => {
               <label className="flex items-center cursor-pointer group">
                 <input 
                   type="checkbox" 
-                  className="w-4 h-4 rounded border-gray-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                  className="w-4 h-4 rounded border-gray-300 dark:border-slate-600 text-red-600 focus:ring-red-500 cursor-pointer"
                 />
                 <span className="ml-2 text-gray-600 dark:text-slate-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
                   Remember me
@@ -126,7 +135,7 @@ const Login = () => {
               </label>
               <Link 
                 to="/forgot-password" 
-                className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold transition-colors"
+                className="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 font-semibold transition-colors"
               >
                 Forgot password?
               </Link>
@@ -136,7 +145,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-2xl hover:from-indigo-700 hover:to-purple-700 transform hover:-translate-y-1 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center space-x-2"
+              className="w-full bg-gradient-to-r from-red-600 to-red-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-2xl hover:from-red-700 hover:to-red-900 transform hover:-translate-y-1 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center space-x-2"
             >
               {loading ? (
                 <div className="spinner border-white"></div>

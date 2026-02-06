@@ -32,7 +32,7 @@ const KanbanColumn = ({ column, tasks, onAddTask }) => {
       <div
         ref={setNodeRef}
         className={`${column.bgColor} border-2 ${column.borderColor} rounded-b-2xl p-4 min-h-[600px] space-y-3 transition-all duration-300 ${
-          isOver ? 'ring-4 ring-indigo-300 ring-opacity-50 scale-[1.02]' : ''
+          isOver ? 'ring-4 ring-red-300 ring-opacity-50 scale-[1.02]' : ''
         }`}
       >
         <SortableContext
@@ -56,7 +56,7 @@ const KanbanColumn = ({ column, tasks, onAddTask }) => {
             <p className="text-sm text-gray-400 font-medium">No tasks yet</p>
             <button
               onClick={onAddTask}
-              className="mt-3 text-xs text-gray-500 hover:text-indigo-600 font-semibold transition-colors"
+              className="mt-3 text-xs text-gray-500 hover:text-red-600 font-semibold transition-colors"
             >
               + Add a task
             </button>

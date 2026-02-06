@@ -33,10 +33,10 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/dashboard" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transform group-hover:scale-110 transition-all duration-300">
+            <div className="w-10 h-10 bg-gradient-to-r from-red-600 to-red-800 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transform group-hover:scale-110 transition-all duration-300">
               <span className="text-white font-black text-lg">PM</span>
             </div>
-            <span className="text-xl font-black bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent hidden sm:block">
+            <span className="text-xl font-black bg-gradient-to-r from-red-600 to-red-800 dark:from-red-400 dark:to-red-600 bg-clip-text text-transparent hidden sm:block">
               ProjectAI
             </span>
           </Link>
@@ -51,7 +51,7 @@ const Navbar = () => {
                   to={link.path}
                   className={`flex items-center space-x-2 px-4 py-2 rounded-xl font-semibold transition-all duration-200 ${
                     isActive(link.path)
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-red-600 to-red-800 text-white shadow-lg'
                       : 'text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
@@ -73,12 +73,12 @@ const Navbar = () => {
               {theme === 'dark' ? (
                 <FiSun className="text-xl text-yellow-400" />
               ) : (
-                <FiMoon className="text-xl text-indigo-600" />
+                <FiMoon className="text-xl text-red-600" />
               )}
             </button>
 
             <div className="flex items-center space-x-3 px-4 py-2 bg-gray-100 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-r from-red-600 to-red-800 rounded-lg flex items-center justify-center">
                 <FiUser className="text-white" />
               </div>
               <div className="text-sm">
@@ -118,7 +118,7 @@ const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold transition-all duration-200 ${
                     isActive(link.path)
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-red-600 to-red-800 text-white shadow-lg'
                       : 'text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
@@ -140,7 +140,7 @@ const Navbar = () => {
                 </>
               ) : (
                 <>
-                  <FiMoon className="text-xl text-indigo-600" />
+                  <FiMoon className="text-xl text-red-600" />
                   <span>Dark Mode</span>
                 </>
               )}
@@ -149,7 +149,7 @@ const Navbar = () => {
             {/* Mobile User Info */}
             <div className="px-4 py-3 bg-gray-100 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mt-4">
               <div className="flex items-center space-x-3 mb-3">
-                <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-gradient-to-r from-red-600 to-red-800 rounded-lg flex items-center justify-center">
                   <FiUser className="text-white text-lg" />
                 </div>
                 <div>

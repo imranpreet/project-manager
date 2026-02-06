@@ -55,10 +55,10 @@ const Dashboard = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">
+        <h1 className="text-3xl font-bold text-white">
           Welcome back, {user?.name}!
         </h1>
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-gray-300">
           Here's what's happening with your projects today.
         </p>
       </div>
@@ -68,7 +68,7 @@ const Dashboard = () => {
         <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-primary-500">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Projects</p>
+              <p className="text-sm font-medium text-gray-900">Total Projects</p>
               <p className="text-3xl font-bold text-gray-900 mt-2">{stats.totalProjects}</p>
             </div>
             <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
@@ -80,7 +80,7 @@ const Dashboard = () => {
         <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Active Projects</p>
+              <p className="text-sm font-medium text-gray-900">Active Projects</p>
               <p className="text-3xl font-bold text-gray-900 mt-2">{stats.activeProjects}</p>
             </div>
             <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
@@ -89,14 +89,14 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+        <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">In Progress</p>
+              <p className="text-sm font-medium text-gray-900">In Progress</p>
               <p className="text-3xl font-bold text-gray-900 mt-2">{stats.pendingTasks}</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <FiClock className="text-blue-600" size={24} />
+            <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+              <FiClock className="text-red-600" size={24} />
             </div>
           </div>
         </div>
@@ -104,7 +104,7 @@ const Dashboard = () => {
         <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-orange-500">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Completed</p>
+              <p className="text-sm font-medium text-gray-900">Completed</p>
               <p className="text-3xl font-bold text-gray-900 mt-2">{stats.completedTasks}</p>
             </div>
             <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
@@ -118,7 +118,7 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Task Distribution */}
         <div className="bg-white rounded-xl shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Task Distribution</h2>
+          <h2 className="text-lg font-semibold text-white mb-4">Task Distribution</h2>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -142,7 +142,7 @@ const Dashboard = () => {
 
         {/* Project Tasks */}
         <div className="bg-white rounded-xl shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Tasks by Project</h2>
+          <h2 className="text-lg font-semibold text-white mb-4">Tasks by Project</h2>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={projectData}>
               <XAxis dataKey="name" />
@@ -158,7 +158,7 @@ const Dashboard = () => {
       {/* Recent Projects */}
       <div className="bg-white rounded-xl shadow-md p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-gray-900">Recent Projects</h2>
+          <h2 className="text-lg font-semibold text-white">Recent Projects</h2>
           <Link to="/projects" className="text-sm text-primary-600 hover:text-primary-700 font-medium">
             View All
           </Link>
@@ -167,7 +167,7 @@ const Dashboard = () => {
         {projects.length === 0 ? (
           <div className="text-center py-12">
             <FiFolder className="mx-auto text-gray-400 mb-4" size={48} />
-            <p className="text-gray-600 mb-4">No projects yet</p>
+            <p className="text-gray-300 mb-4">No projects yet</p>
             <Link
               to="/projects"
               className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700"
@@ -184,12 +184,12 @@ const Dashboard = () => {
                 className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between mb-2">
-                  <h3 className="font-semibold text-gray-900 truncate">{project.name}</h3>
+                  <h3 className="font-semibold text-white truncate">{project.name}</h3>
                   <span className={`px-2 py-1 text-xs rounded-full priority-${project.priority}`}>
                     {project.priority}
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 mb-3 line-clamp-2">{project.description}</p>
+                <p className="text-sm text-gray-300 mb-3 line-clamp-2">{project.description}</p>
                 <div className="flex items-center justify-between text-xs text-gray-500">
                   <span className={`px-2 py-1 rounded-full status-${project.status}`}>
                     {project.status}

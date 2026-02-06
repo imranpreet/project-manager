@@ -8,6 +8,11 @@ class AIService {
 
   async generateTasks(projectDescription, context = '') {
     try {
+      if (!this.apiKey || !this.apiUrl) {
+        console.error('Groq API configuration missing');
+        throw new Error('AI service not configured. Please check API keys.');
+      }
+
       const prompt = `You are a project management AI assistant. Based on the following project description, generate a list of tasks that should be completed.
 
 Project Description: ${projectDescription}
@@ -19,16 +24,20 @@ Generate 5-8 actionable tasks. For each task, provide:
 - Priority (low, medium, high, or critical)
 - Estimated time in hours
 
-Format your response as a JSON array of objects with these exact keys: title, description, priority, estimatedTime`;
+IMPORTANT: Return ONLY a valid JSON array. No additional text or explanation.
 
+Format: [{"title":"Task name","description":"Detailed description","priority":"medium","estimatedTime":4}]`;
+
+      console.log('Calling Groq API for task generation...');
+      
       const response = await axios.post(
         this.apiUrl,
         {
-          model: 'llama3-8b-8192',
+          model: 'llama-3.1-8b-instant',
           messages: [
             {
               role: 'system',
-              content: 'You are a helpful project management assistant that generates structured task lists in JSON format.'
+              content: 'You are a helpful project management assistant that generates structured task lists in JSON format. Always respond with valid JSON only.'
             },
             {
               role: 'user',
@@ -42,42 +51,75 @@ Format your response as a JSON array of objects with these exact keys: title, de
           headers: {
             'Authorization': `Bearer ${this.apiKey}`,
             'Content-Type': 'application/json'
-          }
+          },
+          timeout: 30000 // 30 second timeout
         }
       );
 
+      console.log('Groq API response received');
+      
       const content = response.data.choices[0].message.content;
       
       // Try to parse JSON from the response
       const jsonMatch = content.match(/\[[\s\S]*\]/);
       if (jsonMatch) {
-        return JSON.parse(jsonMatch[0]);
+        const tasks = JSON.parse(jsonMatch[0]);
+        console.log(`Generated ${tasks.length} tasks`);
+        return tasks;
       }
       
+      console.warn('No JSON found in response');
       return [];
     } catch (error) {
-      console.error('AI Service Error:', error.response?.data || error.message);
-      throw new Error('Failed to generate tasks');
+      console.error('AI Service Error Details:', {
+        message: error.message,
+        response: error.response?.data,
+        status: error.response?.status
+      });
+      
+      if (error.code === 'ECONNABORTED') {
+        throw new Error('Request timeout. Please try again.');
+      }
+      
+      if (error.response?.status === 401) {
+        throw new Error('Invalid API key. Please check configuration.');
+      }
+      
+      if (error.response?.status === 429) {
+        throw new Error('Rate limit exceeded. Please try again later.');
+      }
+      
+      throw new Error(error.response?.data?.error?.message || 'Failed to generate tasks. Please try again.');
     }
   }
 
   async generateSubTasks(taskTitle, taskDescription) {
     try {
+      if (!this.apiKey || !this.apiUrl) {
+        throw new Error('AI service not configured. Please check API keys.');
+      }
+
       const prompt = `Break down the following task into 3-5 smaller sub-tasks:
 
 Task: ${taskTitle}
 Description: ${taskDescription}
 
-Generate sub-tasks that are specific and actionable. Format your response as a JSON array of objects with a "title" key for each sub-task.`;
+Generate sub-tasks that are specific and actionable.
+
+IMPORTANT: Return ONLY a valid JSON array. No additional text.
+
+Format: [{"title":"Subtask 1"},{"title":"Subtask 2"}]`;
+
+      console.log('Calling Groq API for subtask generation...');
 
       const response = await axios.post(
         this.apiUrl,
         {
-          model: 'llama3-8b-8192',
+          model: 'llama-3.1-8b-instant',
           messages: [
             {
               role: 'system',
-              content: 'You are a helpful assistant that breaks down tasks into smaller sub-tasks in JSON format.'
+              content: 'You are a helpful assistant that breaks down tasks into smaller sub-tasks in JSON format. Always respond with valid JSON only.'
             },
             {
               role: 'user',
@@ -91,21 +133,36 @@ Generate sub-tasks that are specific and actionable. Format your response as a J
           headers: {
             'Authorization': `Bearer ${this.apiKey}`,
             'Content-Type': 'application/json'
-          }
+          },
+          timeout: 30000
         }
       );
+
+      console.log('Groq API response received');
 
       const content = response.data.choices[0].message.content;
       const jsonMatch = content.match(/\[[\s\S]*\]/);
       
       if (jsonMatch) {
-        return JSON.parse(jsonMatch[0]);
+        const subtasks = JSON.parse(jsonMatch[0]);
+        console.log(`Generated ${subtasks.length} subtasks`);
+        return subtasks;
       }
       
+      console.warn('No JSON found in response');
       return [];
     } catch (error) {
       console.error('AI Service Error:', error.response?.data || error.message);
-      throw new Error('Failed to generate sub-tasks');
+      
+      if (error.response?.status === 401) {
+        throw new Error('Invalid API key. Please check configuration.');
+      }
+      
+      if (error.response?.status === 429) {
+        throw new Error('Rate limit exceeded. Please try again later.');
+      }
+      
+      throw new Error(error.response?.data?.error?.message || 'Failed to generate sub-tasks. Please try again.');
     }
   }
 
@@ -132,7 +189,7 @@ Provide your analysis in a structured format with clear sections.`;
       const response = await axios.post(
         this.apiUrl,
         {
-          model: 'llama3-8b-8192',
+          model: 'llama-3.1-8b-instant',
           messages: [
             {
               role: 'system',
@@ -182,7 +239,7 @@ Format response as JSON with keys: blockers (array), atRisk (boolean), suggestio
       const response = await axios.post(
         this.apiUrl,
         {
-          model: 'llama3-8b-8192',
+          model: 'llama-3.1-8b-instant',
           messages: [
             {
               role: 'system',
@@ -251,7 +308,7 @@ Provide:
       const response = await axios.post(
         this.apiUrl,
         {
-          model: 'llama3-8b-8192',
+          model: 'llama-3.1-8b-instant',
           messages: [
             {
               role: 'system',
@@ -293,7 +350,7 @@ Respond with only one word: low, medium, high, or critical`;
       const response = await axios.post(
         this.apiUrl,
         {
-          model: 'llama3-8b-8192',
+          model: 'llama-3.1-8b-instant',
           messages: [
             {
               role: 'system',

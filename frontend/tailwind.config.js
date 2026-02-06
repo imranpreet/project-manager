@@ -7,6 +7,45 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        dark: {
+          bg: '#0a0a0a',
+          surface: '#111111',
+          card: '#1a1a1a',
+          border: '#2a2a2a',
+        },
+        magenta: {
+          50: '#fef5ff',
+          100: '#fce8ff',
+          200: '#f9d0ff',
+          300: '#f5a8ff',
+          400: '#ee70ff',
+          500: '#e238ff',
+          600: '#dc2626',
+          700: '#b91c1c',
+          800: '#991b1b',
+          900: '#7f1d1d',
+          950: '#450a0a',
+        },
+        pink: {
+          neon: '#ff0000',
+          glow: '#dc143c',
+          dark: '#b22222',
+          darker: '#8b0000',
+          darkest: '#660000',
+        },
+        red: {
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fecaca',
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
+          700: '#b91c1c',
+          800: '#991b1b',
+          900: '#7f1d1d',
+          950: '#450a0a',
+        },
         primary: {
           50: '#eff6ff',
           100: '#dbeafe',
@@ -20,9 +59,31 @@ module.exports = {
           900: '#1e3a8a',
         },
       },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        'dark-gradient': 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0a0a 100%)',
+        'magenta-gradient': 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
+        'neon-gradient': 'linear-gradient(90deg, #ff0000 0%, #dc143c 100%)',
+        'red-gradient': 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+      },
+      boxShadow: {
+        'neon-magenta': '0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(220, 38, 38, 0.3)',
+        'neon-magenta-lg': '0 0 30px rgba(220, 38, 38, 0.6), 0 0 60px rgba(220, 38, 38, 0.4)',
+        'neon-pink': '0 0 20px rgba(220, 20, 60, 0.5), 0 0 40px rgba(220, 20, 60, 0.3)',
+        'neon-red': '0 0 20px rgba(239, 68, 68, 0.5), 0 0 40px rgba(239, 68, 68, 0.3)',
+        'neon-red-lg': '0 0 30px rgba(239, 68, 68, 0.6), 0 0 60px rgba(239, 68, 68, 0.4)',
+        'glass': '0 8px 32px 0 rgba(220, 38, 38, 0.15)',
+      },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-in',
         'slide-in': 'slideIn 0.3s ease-out',
+        'glow': 'glow 2s ease-in-out infinite alternate',
+        'float': 'float 6s ease-in-out infinite',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'gradient': 'gradient 8s linear infinite',
+        'slide-up': 'slideUp 0.5s ease-out',
+        'fade-in-up': 'fadeInUp 0.6s ease-out',
       },
       keyframes: {
         fadeIn: {
@@ -32,6 +93,26 @@ module.exports = {
         slideIn: {
           '0%': { transform: 'translateY(-10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        glow: {
+          '0%': { boxShadow: '0 0 20px rgba(204, 0, 255, 0.5), 0 0 40px rgba(204, 0, 255, 0.3)' },
+          '100%': { boxShadow: '0 0 30px rgba(204, 0, 255, 0.8), 0 0 60px rgba(204, 0, 255, 0.5)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-20px)' },
+        },
+        gradient: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(30px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
     },
